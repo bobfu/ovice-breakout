@@ -48,3 +48,9 @@ footer{flex-wrap:wrap;gap:14px}footer.wrap{margin-top:36px}
 .tabs{gap:1px;flex-wrap:wrap}.tabs button{font-size:13px;padding:7px}
 }
 @media(max-width:380px){header{flex-wrap:wrap;height:auto;padding:10px 0}.intro p br{display:none}.paper{padding-inline:15px}.tabs button{font-size:12px;padding-inline:5px}}
+
+.downloads{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.zip{font-size:15px;font-weight:600;color:var(--green);padding:8px 0}
+.intro small a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:810px){.downloads{justify-content:center}}
+@media(max-width:420px){.downloads{gap:4px 12px}.downloads .cta{font-size:14px;padding:11px 15px;gap:8px}.zip{font-size:14px}}

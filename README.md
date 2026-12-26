@@ -3,7 +3,7 @@
   <h1>ovice breakout</h1>
   <p>你负责招呼大家，水壶负责分组。</p>
   <p>A little kettle for hosting timed breakout groups in ovice.</p>
-  <p><a href="https://chromewebstore.google.com/detail/ovice-breakout/baicjjfjifdbealcigabfjbjbdikacbd">Chrome 商店</a> · <a href="https://bobfu.github.io/ovice-breakout/">在线试用</a> · <a href="https://bobfu.github.io/ovice-breakout/guide.html">使用指南</a> · <a href="https://github.com/bobfu/ovice-breakout/issues">反馈问题</a></p>
+  <p><a href="https://chromewebstore.google.com/detail/ovice-breakout/baicjjfjifdbealcigabfjbjbdikacbd">Chrome 商店</a> · <a href="https://github.com/bobfu/ovice-breakout/releases/latest/download/ovice-breakout.zip">下载最新版 ZIP</a> · <a href="https://bobfu.github.io/ovice-breakout/">在线试用</a> · <a href="https://bobfu.github.io/ovice-breakout/guide.html">使用指南</a> · <a href="https://github.com/bobfu/ovice-breakout/issues">反馈问题</a></p>
 </div>
 
 ![分组结果预览，使用虚构的示例名单](docs/images/01-groups.png)
@@ -20,9 +20,15 @@
 
 ## 版本与安装
 
-[商店版](https://chromewebstore.google.com/detail/ovice-breakout/baicjjfjifdbealcigabfjbjbdikacbd)以 Chrome 实际发布的版本为准。这里展示的是开发版，部分功能可能先于商店上线。
+**日常使用推荐[从 Chrome 商店安装](https://chromewebstore.google.com/detail/ovice-breakout/baicjjfjifdbealcigabfjbjbdikacbd)**，由 Chrome 自动检查更新。新版若需要额外的网站访问权限，请按浏览器提示确认。
 
-本地开发时，在 Chrome 打开 `chrome://extensions`，开启开发者模式，选择「加载已解压的扩展程序」，选中本仓库的 `release/` 目录。请避免同时启用两个版本。
+**想先体验 GitHub 版？** [下载最新版 ZIP](https://github.com/bobfu/ovice-breakout/releases/latest/download/ovice-breakout.zip) · [查看更新记录](https://github.com/bobfu/ovice-breakout/releases)
+
+1. 解压下载的 `ovice-breakout.zip`，将文件夹放在准备长期保留的位置。
+2. 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择直接包含 `manifest.json` 的文件夹。
+3. 进入 ovice 空间，点小绿壶即可。若已安装商店版，请只启用一个版本，避免出现两把水壶。
+
+GitHub 版需要手动更新。下载新包，解压替换原目录中的扩展文件，再到扩展管理页点击「重新加载」。若你下载的是 GitHub 自动生成的 Source code 压缩包，请选择其中的 `release/` 目录。
 
 ## 开发
 
