@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "ovice breakout",
+  "version": "1.8.17",
+  "minimum_chrome_version": "95",
+  "description": "在 ovice 空间拖放小水壶，点击分组。经你同意读取在线显示名，本机随机分组，可复制结果、确认后发布，或一键分组并通知空间所有人。",
+  "action": {
+    "default_title": "ovice breakout · 随机分组",
+    "default_icon": {
+      "16": "icon_16.png",
+      "32": "icon_32.png",
+      "48": "icon_48.png",
+      "128": "icon_128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "icons": {
+    "16": "icon_16.png",
+    "32": "icon_32.png",
+    "48": "icon_48.png",
+    "128": "icon_128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "round.gif",
+        "steam.png",
+        "privacy.html",
+        "privacy.css",
+        "guide.html"
+      ],
+      "matches": [
+        "https://app.ovice.com/*",
+        "https://app.rc.ovice.com/*",
+        "https://*.ovice.in/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.ovice.com/*",
+        "https://app.rc.ovice.com/*",
+        "https://*.ovice.in/*"
+      ],
+      "js": [
+        "popup.js",
+        "layout.js",
+        "content.js",
+        "chat.js",
+        "float.js",
+        "kettle.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://app.ovice.com/*",
+    "https://app.rc.ovice.com/*",
+    "https://*.ovice.in/*"
+  ]
+}

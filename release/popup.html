@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ovice breakout</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+  <script src="standalone.js" defer></script>
+</head>
+<body>
+  <main>
+    <header id="heading">
+      <button id="back" hidden type="button" aria-label="返回，不保存" title="返回，不保存">←</button>
+      <strong id="roundState" aria-live="polite"></strong><span id="modeText"></span>
+      <div id="transport" role="group" aria-label="快捷操作与计时器">
+        <span id="owner" hidden></span>
+        <button type="button" id="quick" data-tip="一键分组并通知所有人" aria-label="一键分组并通知所有人" aria-description="分组并直接发送，通知空间所有人，不再确认。" disabled></button>
+        <button type="button" id="endSession" data-tip="结束分组" aria-label="结束分组" disabled></button>
+        <span id="remaining" role="timer"></span>
+      </div>
+    </header>
+    <div id="toolbar" hidden>
+      <button id="edit" type="button" title="分组设置"></button>
+      <label id="lastOption"><input type="checkbox" autocomplete="off" id="last">最后一轮</label>
+      <span id="lastTag" hidden>最后一轮</span>
+    </div>
+    <div id="setup">
+    <div class="shelf" aria-hidden="true">
+      <div id="kettles" data-level="2">
+        <img alt="" src="round.gif" width="174" height="94" draggable="false">
+      </div>
+    </div>
+    <div class="settings" id="params">
+      <div class="setting">
+
+        <div class="numbers">
+          <button id="lessPeople" type="button" aria-label="减少人数" aria-controls="groupSizeInput">−</button>
+          <div class="value">
+            <label for="groupSizeInput">每组</label>
+            <input type="number" id="groupSizeInput" aria-label="每组人数" min="1" step="1" value="3" required>
+            <span aria-hidden="true">人</span>
+          </div>
+          <button id="morePeople" type="button" aria-label="增加人数" aria-controls="groupSizeInput">+</button>
+        </div>
+      </div>
+      <div class="setting">
+
+        <div class="numbers">
+          <button id="lessMinutes" type="button" aria-label="减少分钟" aria-controls="minutesInput">−</button>
+          <div class="value">
+            <label for="minutesInput">每轮</label>
+            <input type="number" id="minutesInput" aria-label="每轮时长（分钟）" min="1" max="1440" step="1" value="15" required>
+            <span aria-hidden="true">分钟</span>
+          </div>
+          <button id="moreMinutes" type="button" aria-label="增加分钟" aria-controls="minutesInput">+</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <button type="button" id="groupButton">开始分组</button>
+    <p id="accessNote" hidden></p>
+    <details id="fallback" hidden>
+        <summary>手动输入名单</summary>
+        <label for="namesInput">每行输入一个显示名</label>
+        <textarea id="namesInput" rows="3" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="小林&#10;阿青&#10;Mia"></textarea>
+        <button type="button" id="manualButton">按输入名单分组</button>
+      </details>
+    <section id="resultRow" aria-label="分组结果" hidden>
+      <div class="message" tabindex="0" aria-label="消息全文"><span id="audience" hidden>@all </span><span id="result" hidden></span></div>
+      <div class="row">
+        <strong id="summary" aria-live="polite"></strong>
+        <button type="button" id="remix">换一换</button>
+        <button type="button" id="cancelDraft" hidden>取消草稿</button>
+        <button type="button" id="sendCopy" hidden>发到聊天框</button>
+        <button type="button" id="copyButton" disabled>复制结果</button>
+      </div>
+      <button type="button" id="chatButton" hidden>发送结果到聊天框并 at 所有人</button>
+      <div class="bottom">
+        <button type="button" id="nextButton" hidden>开始下一轮</button>
+        <button type="button" id="endText" hidden>结束分组</button>
+      </div>
+    </section>
+    <p role="status" id="status"></p>
+    <nav id="more" aria-label="帮助与隐私">
+      <a href="guide.html" target="_blank" rel="noopener noreferrer">使用指南</a> ·
+      <a href="privacy.html" target="_blank" rel="noopener noreferrer">隐私政策</a>
+      <button type="button" id="demoButton">试用示例</button>
+    </nav>
+    <small class="kettle-credit">感谢<a href="https://quaily.com/yzhu1015" target="_blank" rel="noopener noreferrer">乔尔事务所</a>绘制水壶插画</small>
+  </main>
+</body>
+</html>

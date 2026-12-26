@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+body{width:min(100% - 40px,680px);margin:0 auto;padding:36px 0 80px;color:#333;background:#fff;font:16px/1.6 Mulish,-apple-system,system-ui,"Segoe UI",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+nav,header{display:flex;align-items:center;justify-content:space-between}
+nav{border-bottom:1px solid #e6e6e6;padding-bottom:16px}
+nav b{font:700 18px/24px Mulish,-apple-system,system-ui,"Segoe UI",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.01em;color:#1a1a1a}
+a{color:#3461eb;font-size:15px;font-weight:600;text-underline-offset:4px}
+header{margin:36px 0 26px;gap:16px}
+header img{border-bottom:2px solid #202220;height:96px;image-rendering:pixelated}
+p{margin:8px 0 14px}
+h1{font-size:30px;letter-spacing:-.01em;color:#1a1a1a;line-height:1.4;margin:26px 0 6px;font-weight:600}
+header h1{margin:0}
+h2{font-size:18px;line-height:1.6;font-weight:700;letter-spacing:-.01em;color:#1a1a1a;margin:34px 0 12px}
+i{font:800 13px/1.5 Mulish,-apple-system,system-ui,"Segoe UI",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.03em;color:#3461eb;margin-right:12px}
+strong{font-weight:600}
+.tag{font-size:15px;font-weight:800;color:#3461eb;letter-spacing:.01em}body>h1+p{font-size:14px;color:#666}
+.try{padding:2px 0 2px 18px;border-left:3px solid #3461eb;font-size:16px}
+.blue{color:#3461eb}.green{color:#146944}
+kbd{padding:1px 5px;background:#f6f6f4;border:1px solid #dededb;border-radius:4px;font:13px system-ui}
+aside{border-top:1px solid #e6e6e6;margin-top:32px}
+summary{cursor:pointer;font-weight:500;padding:9px 0}
+details{border-bottom:1px solid #eee}
+details p{color:#555;margin:0 0 14px;font-size:14px}
+@media(max-width:550px){body{padding-top:22px}header{flex-direction:column-reverse;text-align:center;margin:24px 0 20px;gap:10px}h1{font-size:25px}nav b{font-size:15px}h2{font-size:17px}i{margin-right:7px}}
