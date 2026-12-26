@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+:root{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",system-ui,sans-serif;color:#1c2522;background:#fffefb;--ink:#192720;--green:#296545;--gray:#545e57;--line:#e1e6de}
+body,h1,h2,p{margin:0}a{color:inherit;text-decoration:none}a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+button{cursor:pointer;font:inherit;border:0;color:inherit;background:transparent;border-radius:8px}button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:3px solid #6083df;outline-offset:4px}
+.wrap{width:min(1100px,90%);margin:auto}
+header,footer,nav,.brand,.demo-head,.actions,.stepper,.tabs{display:flex;align-items:center}
+header,footer,.demo-head,.stepper{justify-content:space-between}
+header{height:90px;border-bottom:1px solid var(--line)}
+nav{font-size:14px;gap:26px}
+.brand{gap:11px;font-size:22px;letter-spacing:-.9px;font-weight:740}
+.brand span{background:url(steam.png) -161px 0/207px 57px;width:23px;height:57px;image-rendering:pixelated;margin-top:-9px}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:28px;padding:76px 0 82px}
+h1{font-size:clamp(42px,5vw,72px);line-height:1.18;letter-spacing:-.05em;font-weight:760}h1 span{color:#5c975a}
+.intro p{color:var(--gray);font-size:clamp(15px,1.5vw,19px);margin:26px 0 32px;line-height:1.85}
+.cta,.primary{display:inline-flex;justify-content:center;align-items:center;gap:20px;border-radius:10px;background:var(--ink);color:white;font-weight:570;padding:12px 22px}
+.cta:hover,.primary:hover{background:var(--green);color:white;text-decoration:none}
+small{font-size:12px;color:#68726a;display:block;margin-top:13px}
+.stage{background:radial-gradient(#27513520 1px, transparent 1.3px) 0 0/16px 16px,#e9f2e8;display:grid;place-items:center;padding:40px 18px;border-radius:24px;min-height:445px}
+.paper{background:#fff;width:min(100%,332px);box-shadow:0 18px 32px -12px #2e432d35,0 2px 4px #2e432d12;border:1px solid #13211815;border-radius:18px;padding:20px 22px;text-align:center;color:#24262c}
+.demo-head span{font-size:13px;color:#6d766f}
+.shelf{margin:8px auto 18px;border-bottom:2px solid #1c2522;width:174px}
+#kettles{width:134px;overflow:hidden;margin:auto}
+#kettles img{display:block;image-rendering:pixelated;transform:translateX(-1px)}
+.stepper{width:200px;margin:0 auto 20px}.stepper b{font-size:26px;font-weight:550;margin:0 6px}
+.stepper button{background:#f1f4f1;font-size:22px;width:36px;height:36px;line-height:1}
+.stepper button:enabled:hover,.actions #reset:hover{background:#e1e8de}
+.primary{width:100%;padding:10px}.actions{gap:10px}.actions button{flex:1}.actions #reset{border:1px solid var(--line);padding:9px}
+ol{padding:0;text-align:left;list-style:none;max-height:232px;overflow:auto;margin:20px 0 22px}
+li{display:flex;align-items:baseline;font-size:15px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+li span{font:13px ui-monospace,monospace;color:#6d766f}
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:44px 0 68px;gap:6%}
+article span{color:var(--green);font:600 14px ui-monospace,monospace}
+h2{font-size:23px;margin:12px 0 8px;letter-spacing:-.04em}article p{color:var(--gray);line-height:1.85}
+.tabs{justify-content:center;gap:6px;margin-bottom:22px}
+.tabs button{font-size:15px;padding:8px 15px}
+.tabs button:hover{background:#f1f4f1}
+.tabs button[aria-pressed=true]{background:#e1eddf;color:#235236;font-weight:600}
+.walk img{width:min(940px,100%);display:block;height:auto;margin:auto;border-radius:18px}
+footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--gray);font-size:13px}
+footer.wrap{margin-top:72px}footer p a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:810px){
+.hero{grid-template-columns:1fr;padding:42px 0;gap:36px}.intro{text-align:center}h1{font-size:clamp(36px,8vw,56px)}
+.intro p{margin:20px 0;font-size:15px}.stage{min-height:370px;padding:26px 12px}
+.features{grid-template-columns:1fr;gap:24px;padding:32px 0 45px}h2{display:inline-block;margin:0 0 5px 12px}
+header{height:72px}.brand{gap:6px;font-size:18px}nav{gap:13px;font-size:13px}
+footer{flex-wrap:wrap;gap:14px}footer.wrap{margin-top:36px}
+.tabs{gap:1px;flex-wrap:wrap}.tabs button{font-size:13px;padding:7px}
+}
+@media(max-width:380px){header{flex-wrap:wrap;height:auto;padding:10px 0}.intro p br{display:none}.paper{padding-inline:15px}.tabs button{font-size:12px;padding-inline:5px}}

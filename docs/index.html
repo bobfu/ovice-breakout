@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ovice breakout · 点一下水壶，看看和谁一组</title>
+<meta name="description" content="给线上读书会、茶话会和工作坊主持人的小水壶。在 ovice 随机分组、准备通知、静音计时。用九位虚构朋友在线试试。">
+<link rel="icon" href="icon_48.png">
+<link rel="stylesheet" href="home.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><span aria-hidden="true"></span>ovice breakout</a>
+  <nav><a href="guide.html">使用指南</a><a href="https://github.com/bobfu/ovice-breakout">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>点一下水壶，<br>看看和谁一组<span>。</span></h1>
+      <p>在 ovice 主持读书会、工作坊或线上茶话会？<br>你负责招呼大家，小水壶负责分组和计时。</p>
+      <a class="cta" href="https://chromewebstore.google.com/detail/ovice-breakout/baicjjfjifdbealcigabfjbjbdikacbd">前往 Chrome 商店 <span aria-hidden="true">↗</span></a>
+      <small>这里展示开发版功能，商店版本可能稍有不同。</small>
+    </div>
+    <div class="stage">
+      <div class="paper">
+        <div class="demo-head"><strong>试一轮</strong><span>9 位虚构朋友</span></div>
+        <div id="setup">
+          <div class="shelf"><div id="kettles"><img src="round.gif" width="174" height="94" alt="冒热气的像素水壶"></div></div>
+          <div class="stepper"><button id="minus" aria-label="每组少一人">−</button><span>每组 <b id="count">3</b> 人</span><button id="plus" aria-label="每组多一人">+</button></div>
+          <button id="start" class="primary">开始分组</button>
+        </div>
+        <div id="grouped" hidden>
+          <ol id="roster" aria-live="polite"></ol>
+          <div class="actions"><button id="reset">改人数</button><button id="again" class="primary">换一换</button></div>
+        </div>
+        <small>只在本页试用，不会发消息。</small>
+      </div>
+    </div>
+  </section>
+  <section class="features wrap" aria-label="主持功能">
+    <article><span>01</span><h2>下一轮，谁来了？</h2><p>还在小房间里聊天，也可以先排下一轮。水壶会重新读取整个空间的在线名单，刚来的朋友也能加入。</p></article>
+    <article><span>02</span><h2>这条消息发给谁？</h2><p>想自己选收件人，就只复制正文。也可以先填进 DM，改好再发。点闪电会直接 @ 全员，不再确认。</p></article>
+    <article><span>03</span><h2>聊到哪儿了？</h2><p>看一眼水壶。最后一分钟热气冒得更快，到点就轻轻跳。想多聊几句也没关系，没人会听到闹铃。</p></article>
+  </section>
+  <section class="walk wrap" aria-label="界面预览">
+    <div class="tabs"><button data-page="0" aria-pressed="true">分组预览</button><button data-page="1" aria-pressed="false">发布通知</button><button data-page="2" aria-pressed="false">无声计时</button><button data-page="3" aria-pressed="false">最后一轮</button></div>
+    <img src="images/01-groups.png" id="screen" width="1280" height="800" alt="分组消息预览，可复制或换一换" loading="lazy">
+  </section>
+</main>
+<footer class="wrap"><p>Bob Fu 独立开发 · 感谢<a href="https://quaily.com/yzhu1015" rel="noreferrer">乔尔事务所</a>绘制水壶插画</p><nav><a href="privacy.html">隐私政策</a><a href="https://github.com/bobfu/ovice-breakout/issues">反馈问题 ↗</a></nav></footer>
+</body></html>
