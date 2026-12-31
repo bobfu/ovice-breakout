@@ -203,6 +203,116 @@ body:has(dialog[open]){overflow:hidden}
  #byline{font-size:13px}
 }
 @media(max-width:330px){.ctitle{font-size:4vw}.top .art{width:42px}.copy-tip{font-size:11px}.label h2{font-size:16px}.line{flex-wrap:wrap}}
+
+/* Beijing time and the shared countdown */
+#clock[hidden],#clock-presets[hidden],#clock-absolute[hidden]{display:none}
+#clock{position:sticky;top:7px;z-index:8;margin-top:17px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#ffda68;border:2px solid var(--ink);border-radius:16px;box-shadow:2px 3px var(--ink);padding:12px clamp(15px,2vw,26px);font-weight:700;isolation:isolate}
+.clock-time,.clock-goal,.clock-tools,.clock-tools button,.clock-digits,.clock-form-top,.clock-save,.clock-tabs,#clock-presets{display:flex;align-items:center}
+.clock-time,.clock-goal{gap:clamp(10px,1.25vw,24px);white-space:nowrap}
+.clock-time{font-size:15px}.clock-goal{flex:1;justify-content:center;font-size:16px;text-align:center}
+#clock-now,#clock-left,#clock-days{display:block;font:800 clamp(22px,2.15vw,32px)/1.08 'Courier New',monospace;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.clock-digits{gap:10px;justify-content:center;color:#ffdf70;background:var(--ink);padding:6px 16px;border-radius:10px;min-width:9.4em}
+#clock-left{font-size:clamp(28px,2.8vw,40px)}
+#clock-days{font-size:18px}#clock-days:empty{display:none}
+#clock.finished #clock-left{font:900 25px/1.2 var(--body);letter-spacing:.015em}
+#clock.last-ten #clock-left{font-size:42px;color:white}
+.clock-tools{gap:6px}
+.clock-tools button{border-radius:22px;min-height:40px;gap:5px;justify-content:center;padding:7px 10px;font-size:14px;font-weight:650;white-space:nowrap}
+.clock-tools button:hover{background:#fff8}
+#clock-toggle{color:white;background:var(--ink);padding-inline:15px}
+#clock-toggle:hover{background:#403f39}
+.clock-brand{display:none}
+#clock-status:not(:empty){position:absolute;top:calc(100% + 9px);right:10px;background:var(--ink);color:white;border-radius:10px;font-size:14px;padding:10px 15px;font-weight:600}
+#clock-label{letter-spacing:.025em}
+.tile{scroll-margin-top:110px}
+@media(max-width:1150px){
+ #clock:not(.clock-big) .clock-time,#clock:not(.clock-big) .clock-goal{flex-direction:column;gap:3px;font-size:13px}
+ #clock:not(.clock-big) .clock-time{flex:1}#clock:not(.clock-big) .clock-goal{flex:1}
+ #clock:not(.clock-big) .clock-time time{font-size:27px}
+ #clock{padding:8px 14px;gap:10px}
+ .clock-digits{min-width:0;padding:4px 11px}
+}
+@media(max-width:840px){
+ #clock:not(.clock-big) .clock-tools{gap:2px}
+ #clock:not(.clock-big) .clock-tools button{flex-direction:column;gap:3px;font-size:12px;padding:7px 8px;border-radius:10px}
+ #clock:not(.clock-big) .clock-tools .icon{width:19px;height:19px}
+ #clock:not(.clock-big) .clock-tools #clock-share span{font-size:0}
+ #clock:not(.clock-big) .clock-tools #clock-share span:after{content:"分享";font-size:12px}
+}
+@media(max-width:620px){
+ #clock{margin-top:12px;top:4px;gap:5px;padding:7px 6px;border-radius:12px}
+ #clock:not(.clock-big) .clock-time,#clock:not(.clock-big) .clock-goal{font-size:11px;gap:2px}
+ #clock:not(.clock-big) .clock-time time{font-size:clamp(16px,4.6vw,25px)}
+ #clock:not(.clock-big) #clock-left{font-size:clamp(17px,4.8vw,25px)}
+ #clock:not(.clock-big).last-ten #clock-left{font-size:26px}
+ #clock:not(.clock-big).finished #clock-left{font-size:clamp(14px,4vw,20px)}
+ #clock:not(.clock-big) .clock-digits{padding:4px 6px;border-radius:6px;gap:3px}
+ #clock:not(.clock-big) #clock-label{white-space:normal;max-width:28vw;line-height:1.25}
+ #clock:not(.clock-big) #clock-days{font-size:11px}
+ #clock:not(.clock-big).distant .clock-digits{flex-direction:column;gap:0}
+ #clock:not(.clock-big) .clock-tools button{padding:5px 4px;min-width:clamp(31px,8.8vw,45px);min-height:44px;gap:2px;font-size:11px}
+ #clock:not(.clock-big) .clock-tools .icon{height:16px;width:16px}
+}
+@media(max-width:380px){
+ #clock{width:calc(100% - 16px);gap:2px;padding:6px 3px}
+ #clock:not(.clock-big) .clock-tools{gap:0}
+ #clock:not(.clock-big) .clock-tools button{padding:4px 3px;min-width:29px}
+}
+@media(max-width:310px){#clock:not(.clock-big){flex-wrap:wrap}#clock:not(.clock-big) .clock-tools{width:100%;justify-content:space-evenly}}
+body.clock-focus{overflow:hidden}
+#clock.clock-big{position:fixed;inset:0;width:100%;height:100%;border:none;border-radius:0;box-shadow:none;margin:0;padding:max(16px,env(safe-area-inset-top)) 3vw max(16px,env(safe-area-inset-bottom));background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:2vh;overflow:auto;z-index:50}
+#clock.clock-big.last-ten{background:#ffda68}
+#clock.clock-big.finished{background:#ffda68}
+.clock-big .clock-brand{display:flex;align-items:center;gap:.55em;font-size:clamp(14px,2.2vmin,27px);letter-spacing:.04em}
+.clock-big .clock-brand .book{position:static;width:clamp(32px,7vmin,80px);height:auto;display:block}
+.clock-big .clock-brand b{font-weight:500}
+.clock-big .clock-goal{flex:1;flex-direction:column;align-items:center;gap:3.4vmin}
+.clock-big #clock-label{display:flex;align-items:center;justify-content:center;gap:.65em;font-size:clamp(18px,4.8vmin,68px);font-weight:750}
+.clock-big #clock-label::before,.clock-big #clock-label::after{content:"✳";font-size:1.2em;color:#ec542b}
+.clock-big .clock-digits{min-width:0;padding:0;flex-direction:column;gap:2.5vmin;background:transparent;color:var(--ink)}
+.clock-big #clock-days{font-size:min(9vw,10vh)}
+.clock-big #clock-left{font-size:min(20vw,36vh);letter-spacing:-.065em;line-height:.96;padding-right:.065em}
+#clock.clock-big.last-ten #clock-left{font-size:min(76vw,48vh);line-height:.9;color:var(--ink)}
+#clock.clock-big.finished #clock-left{font-size:min(17vw,34vh);line-height:1.2;letter-spacing:0}
+.clock-big .clock-time{order:2;gap:.6em;font-size:clamp(16px,3.2vmin,46px)}
+.clock-big #clock-now{font-size:clamp(25px,5.8vmin,82px)}
+.clock-big .clock-tools{order:3;gap:12px;margin-top:3vh}
+.clock-big .clock-tools button{border:1.5px solid var(--ink);padding:8px 15px}
+.clock-big #clock-status:not(:empty){top:12px;right:12px}
+@media(max-width:440px){.clock-big .clock-tools{gap:6px}.clock-big .clock-tools button{font-size:13px;padding:7px 10px}.clock-big #clock-toggle{padding-inline:10px}}
+@media(max-height:510px){
+ #clock.clock-big{padding:9px;gap:5px}
+ .clock-big .clock-brand{display:none}.clock-big .clock-tools{margin-top:0}
+ .clock-big .clock-tools button{min-height:34px;padding-block:4px}
+ .clock-big .clock-goal{gap:1vmin}
+ #clock.clock-big.last-ten #clock-left{font-size:45vh}
+ .clock-big #clock-label{font-size:18px}
+}
+#clock-settings{width:min(465px,100% - 26px);max-height:92vh;max-height:92dvh;overflow:auto}
+#clock-form{padding:clamp(17px,4vw,27px);font:600 15px/1.5 var(--body)}
+.clock-form-top,.clock-save{justify-content:space-between;gap:7px}
+.clock-form-top h2{font-size:23px}
+#clock-close{width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+#clock-close:hover{background:#e8e4d9}
+.clock-tabs{background:#ede9dd;border-radius:12px;padding:4px;margin:17px 0 20px}
+.clock-tabs button{flex:1;min-height:41px;border-radius:9px}
+.clock-tabs button[aria-pressed=true]{background:#ffda68;box-shadow:0 1px 0 1px var(--ink);font-weight:750}
+#clock-form input{display:block;background:white;color:var(--ink);border:1.5px solid;border-radius:9px;margin-top:6px;padding:8px 5px;width:100%;min-width:0;height:48px;text-align:center;font:700 21px/1.2 "Courier New",monospace;appearance:textfield;-moz-appearance:textfield}
+#clock-form input:focus{outline:3px solid #3476d6;outline-offset:2px}
+#clock-form input::-webkit-inner-spin-button,#clock-form input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#clock-form #clock-date{font:600 18px/1.4 var(--body);padding-inline:12px;-webkit-appearance:none}
+.clock-inputs{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-top:15px}
+.clock-inputs label{min-width:0;font-size:14px;white-space:nowrap}
+#clock-presets{gap:6px}
+#clock-presets button{flex:1;border:1px solid;border-radius:24px;min-height:39px;font-size:14px;white-space:nowrap}
+#clock-presets button:hover{background:#ffda68}
+#clock-error{font-size:14px;color:#ac331a;margin:12px 0 0}
+#clock-error:empty{display:none}
+.clock-save{margin-top:23px;border-top:1px solid #1919154a;padding-top:16px}
+#clock-reset{font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.clock-save .primary{font-size:16px;height:48px;padding:0 18px;letter-spacing:0}
+@media(max-width:365px){#clock-form{padding:15px}.clock-inputs{gap:6px}.clock-inputs label,#clock-reset,#clock-presets button{font-size:12px}.clock-save .primary{padding:0 13px;font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -230,6 +340,20 @@ body:has(dialog[open]){overflow:hidden}
  </div>
  <button type="button" id="guide" class="how" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#question"/></svg>怎么玩</button>
 </header>
+<section id="clock" class="wrap" aria-label="倒计时时钟" hidden>
+ <div class="clock-brand"><span class="art book" aria-hidden="true"></span>野乌咖啡馆 <b>×</b> 灵感买家俱乐部</div>
+ <div class="clock-time"><span>北京时间</span><time id="clock-now">--:--:--</time></div>
+ <div class="clock-goal">
+   <span id="clock-label">距离 2027 年</span>
+   <div class="clock-digits" role="timer" aria-live="off"><span id="clock-days"></span><span id="clock-left">--:--:--</span></div>
+ </div>
+ <div class="clock-tools">
+  <button type="button" id="clock-set" aria-haspopup="dialog" aria-label="设置倒计时"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg><span>设置</span></button>
+  <button type="button" id="clock-share" aria-label="复制倒计时链接" title="复制倒计时链接"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14l4-4M8 10l-3 3a4.24 4.24 0 006 6l3-3M16 14l3-3a4.24 4.24 0 00-6-6l-3 3"/></svg><span>复制链接</span></button>
+  <button type="button" id="clock-toggle" aria-label="大屏倒计时" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><span id="clock-mode">大屏</span></button>
+ </div>
+ <span id="clock-status" role="status"></span>
+</section>
 <main class="wrap">
  <section class="hero">
   <div class="intro">
@@ -507,6 +631,152 @@ document.querySelectorAll('dialog').forEach(d=>{
  d.addEventListener('pointerdown',e=>{fromOutside=e.target===d});
  d.addEventListener('click',e=>{if(e.target===d && fromOutside)d.close()})
 });
+</script>
+<dialog id="clock-settings" aria-labelledby="clock-form-title">
+ <form id="clock-form" novalidate>
+  <div class="clock-form-top"><h2 id="clock-form-title">设置倒计时</h2><button type="button" id="clock-close" aria-label="关闭倒计时设置"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div class="clock-tabs" role="group" aria-label="倒数方式"><button type="button" id="clock-at" aria-pressed="true">指定时间</button><button type="button" id="clock-for" aria-pressed="false">倒数时长</button></div>
+  <div id="clock-absolute">
+   <label for="clock-date">日期（北京时间）</label>
+   <input type="date" id="clock-date" required max="9999-12-31">
+  </div>
+  <div id="clock-presets" hidden><button type="button" data-seconds="10">10 秒</button><button type="button" data-seconds="60">1 分钟</button><button type="button" data-seconds="300">5 分钟</button><button type="button" data-seconds="600">10 分钟</button></div>
+  <div class="clock-inputs">
+   <label><span id="clock-hlabel">时（24 小时制）</span><input type="number" inputmode="numeric" id="clock-hour" min="0" max="23" required></label>
+   <label>分<input type="number" inputmode="numeric" id="clock-minute" min="0" max="59" required></label>
+   <label>秒<input type="number" inputmode="numeric" id="clock-second" min="0" max="59" required></label>
+  </div>
+  <p id="clock-error" role="alert"></p>
+  <div class="clock-save"><button type="button" id="clock-reset">恢复跨年倒计时</button><button class="primary" type="submit">开始倒计时</button></div>
+ </form>
+</dialog>
+<script id="clock-script">
+(() => {
+ 'use strict';
+ const get=id=>document.getElementById('clock-'+id);
+ const bar=document.getElementById('clock'), settings=get('settings');
+ const offset=8*3600*1000, midnight=Date.parse('2027-01-01T00:00:00+08:00');
+ const pad=n=>String(n).padStart(2,'0');
+ const stamp=ms=>new Date(ms+offset).toISOString().slice(0,-1).replace(/\.000$/,'');
+ const url=()=>new URL(window.location.href);
+ const parseTarget=value=>{
+   if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?$/.test(value))return NaN;
+   const result=Date.parse(value+'+08:00');
+   return Number.isFinite(result)&&stamp(result)===value.replace(/\.000$/,'')?result:NaN;
+ };
+ const readTarget=()=>parseTarget(url().searchParams.get('until'))||midnight;
+ let end=readTarget(), timer, notice, big=false, relative=false, previous=-1;
+ const setText=(id,value)=>{const el=get(id);if(el.textContent!==value)el.textContent=value};
+ function tick(){
+   clearTimeout(timer);
+   const now=Date.now(), remain=end-now, total=Math.max(0,Math.ceil(remain/1000));
+   const today=stamp(now), goal=stamp(end), final=total>0&&total<=10, done=total===0;
+   const days=total>=360000?Math.floor(total/86400):0;
+   const h=Math.floor(total/3600)-days*24, m=Math.floor(total/60)%60, s=total%60;
+   setText('now',today.slice(11,19));
+   const info=goal.slice(0,10).replace(/-/g,'.')+' '+goal.slice(11,19);
+   let label=end===midnight?'距离 2027 年':(goal.slice(0,10)===today.slice(0,10)?'目标 '+goal.slice(11,19):info);
+   if(done)label=end===midnight?'2027':'倒计时结束';
+   if(final)label='一起倒数';
+   setText('label',label);
+   setText('days',days?days+' 天':'');
+   setText('left',done?(end===midnight?'新年快乐！':'时间到！'):final?String(total):[h,m,s].map(pad).join(':'));
+   bar.classList.toggle('last-ten',final);
+   bar.classList.toggle('finished',done);
+   bar.classList.toggle('distant',days>0);
+   if(total!==previous){
+     if((final||done&&previous===1)&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+       get('left').animate?.([{transform:'scale(.86)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:230});
+     previous=total;
+   }
+   const next=Math.min(1000-now%1000,remain>0?(remain%1000||1000):1000);
+   timer=setTimeout(tick,Math.max(1,next));
+ }
+ function view(expand){
+   big=expand;
+   bar.classList.toggle('clock-big',big);
+   document.body.classList.toggle('clock-focus',big);
+   document.querySelectorAll('body > header,body > main,body > footer').forEach(el=>el.inert=big);
+   get('toggle').setAttribute('aria-pressed',String(big));
+   get('toggle').setAttribute('aria-label',big?'返回抽卡':'大屏倒计时');
+   setText('mode',big?'返回抽卡':'大屏');
+ }
+ function link(expand){
+   const u=url();
+   if(end===midnight)u.searchParams.delete('until');
+   else u.searchParams.set('until',stamp(end));
+   u.hash=expand?'countdown':'';
+   return u.href;
+ }
+ function syncURL(){
+   try{window.history.replaceState(window.history.state,'',link(big))}catch{}
+ }
+ function toggle(){
+   view(!big);syncURL();tick();
+ }
+ get('toggle').onclick=toggle;
+ window.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&big&&!settings.open&&!e.defaultPrevented)toggle();
+ });
+ window.addEventListener('hashchange',()=>view(window.location.hash==='#countdown'));
+ window.addEventListener('popstate',()=>{end=readTarget();view(window.location.hash==='#countdown');tick()});
+ window.addEventListener('pageshow',tick);
+ document.addEventListener('visibilitychange',tick);
+ const inputs=['hour','minute','second'].map(get);
+ const assign=values=>inputs.forEach((el,i)=>{el.value=pad(values[i])});
+ inputs.forEach(el=>el.addEventListener('focus',()=>el.select()));
+ function choose(duration){
+   relative=duration;
+   get('at').setAttribute('aria-pressed',String(!duration));
+   get('for').setAttribute('aria-pressed',String(duration));
+   get('absolute').hidden=duration;get('presets').hidden=!duration;
+   setText('hlabel',duration?'小时':'时（24 小时制）');
+   get('hour').max=duration?'99999999':'23';
+   setText('error','');
+   if(duration)assign([0,5,0]);
+   else{
+     const now=Date.now(), target=stamp(end>now?end:now+60000);
+     get('date').min=stamp(now).slice(0,10);
+     get('date').value=target.slice(0,10);
+     assign(target.slice(11,19).split(':'));
+   }
+ }
+ get('set').onclick=()=>{choose(false);settings.showModal()};
+ get('close').onclick=()=>settings.close();
+ settings.addEventListener('click',e=>{if(e.target===settings)settings.close()});
+ get('at').onclick=()=>{if(relative)choose(false)};
+ get('for').onclick=()=>{if(!relative)choose(true)};
+ document.querySelectorAll('#clock-presets button').forEach(btn=>btn.onclick=()=>{
+   const n=Number(btn.dataset.seconds);
+   assign([0,Math.floor(n/60),n%60]);setText('error','');
+ });
+ function start(ms){
+   end=ms;previous=-1;syncURL();tick();settings.close();
+ }
+ get('reset').onclick=()=>start(midnight);
+ get('form').onsubmit=e=>{
+   e.preventDefault();
+   if(inputs.some(el=>!/^\d+$/.test(el.value)))return setText('error','请用非负整数填写时、分、秒。');
+   const [h,m,s]=inputs.map(el=>Number(el.value)),now=Date.now();
+   if(m>59||s>59||(!relative&&h>23))return setText('error',relative?'分和秒请填 0 到 59。':'小时请填 0 到 23，分和秒请填 0 到 59。');
+   const target=relative?now+(h*3600+m*60+s)*1000:parseTarget(get('date').value+'T'+[h,m,s].map(pad).join(':'));
+   if(!Number.isFinite(target)||target>Date.parse('9999-12-31T23:59:59+08:00'))return setText('error','请检查日期和时间是否有效。');
+   if(target<=now)return setText('error',relative?'请设置至少 1 秒的时长。':'请选择未来的时间。跨过午夜请把日期改到明天。');
+   start(target);
+ };
+ get('share').onclick=async()=>{
+   const value=link(true);
+   try{await navigator.clipboard.writeText(value)}
+   catch{
+     if(typeof legacyCopy!=='function'||!legacyCopy(value)){
+       window.prompt('复制这个链接，大家就能一起倒数。',value);return;
+     }
+   }
+   clearTimeout(notice);setText('status','已复制倒计时链接');
+   notice=setTimeout(()=>setText('status',''),2200);
+ };
+ view(window.location.hash==='#countdown');tick();bar.hidden=false;
+})();
 </script>
 </body>
 </html>
