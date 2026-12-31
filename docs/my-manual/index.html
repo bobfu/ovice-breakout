@@ -313,6 +313,80 @@ body.clock-focus{overflow:hidden}
 .clock-save .primary{font-size:16px;height:48px;padding:0 18px;letter-spacing:0}
 @media(max-width:365px){#clock-form{padding:15px}.clock-inputs{gap:6px}.clock-inputs label,#clock-reset,#clock-presets button{font-size:12px}.clock-save .primary{padding:0 13px;font-size:14px}}
 
+
+/* The card faces for the curtain call use only their numbers, colors and titles. */
+#clock-replay{display:none}
+#clock.finished #clock-label{display:none}
+#clock.finished #clock-replay{display:inline-flex;align-items:center;justify-content:center;gap:.45em;font-size:inherit;font-weight:700;min-height:24px;text-decoration:underline;text-underline-offset:.22em}
+#clock.clock-big.finished #clock-replay{font-size:clamp(16px,3vmin,30px);order:2;border:2px solid;border-radius:34px;padding:.32em 1.25em;text-decoration:none}
+#clock.clock-big.finished .clock-brand .book{display:none}
+#party{inset:0;width:100%;height:100%;max-height:100%;max-width:100%;overflow:hidden;margin:0;padding:0;background:#1a1a23;color:#fff9e8;border:0;border-radius:0;box-shadow:none;isolation:isolate;animation:none}
+#party::backdrop{background:#1a1a23;backdrop-filter:none}
+#party::after{opacity:.22}
+.party-stage{--pc:min(9vw,12.4vh);--pc:min(9vw,12.4dvh);position:absolute;inset:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);display:grid;place-items:center;overflow:hidden}
+#party-cast,#party-confetti{position:absolute;inset:0;pointer-events:none}
+#party-cast{z-index:1}
+.party-slot{position:absolute;left:var(--px);top:var(--py);width:var(--pc);aspect-ratio:.805;transform:translate(-50%,-50%)}
+.party-card{background:var(--paper-color);position:absolute;inset:0;color:var(--ink);padding:5% 6% 8%;border:clamp(1px,.17vmin,3px) solid #111118;border-radius:calc(var(--pc)*.11);box-shadow:calc(var(--pc)*.023) calc(var(--pc)*.037) 0 #08080c;transform:rotate(var(--tilt));display:flex;flex-direction:column;overflow:hidden}
+.party-card span{margin-left:3%;font:italic bold calc(var(--pc)*.195)/1.26 var(--num)}
+.party-card strong{flex:1;display:flex;align-items:center;justify-content:center;border-top:1px solid #19191588;font-size:calc(var(--pc)*.159);font-weight:900;line-height:1.18;letter-spacing:.01em;text-align:center;text-wrap:balance;padding:3% 1% 0}
+.party-center{z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center;white-space:nowrap;pointer-events:none;gap:1.6vmin}
+.party-year{display:flex;align-items:center;gap:.17em;font:bold italic min(5.4vw,7.2vh)/1 var(--num)}
+.party-year::before,.party-year::after{content:'✳';font:700 .56em/1 var(--body);color:#ff805d;padding-inline:.55em}
+.party-year span:first-child{color:#ffb3d4}.party-year span:nth-child(2){color:#a9ccf9}.party-year span:nth-child(3){color:#a2e2cc}.party-year span:last-child{color:#ffda68}
+#party-message{display:flex;justify-content:center;letter-spacing:.012em;font-size:min(13vw,18.5vh);font-weight:1000;line-height:1.15;color:#ffdb68;text-shadow:.024em .037em 0 #ee6544;-webkit-text-stroke:.022em;margin:0 -.42em 0 0}
+#party-message span{display:inline-block}
+#party-message span:last-child{color:#ff9471}
+.party-center p{font-size:clamp(13px,2.25vmin,36px);font-weight:650;letter-spacing:.09em;margin:.4em 0 .5em}
+.party-center p b{margin:0 .4em;font-weight:500;color:#ffad8f}
+.party-actions{pointer-events:auto;display:flex;gap:12px;justify-content:center}
+.party-actions button{border:1.5px solid #fff9e8;border-radius:100px;font-weight:700;font-size:clamp(14px,1.85vmin,25px);padding:.43em 1.35em;line-height:1.5;min-height:40px}
+.party-actions button:first-child{background:#fff9e8;color:var(--ink)}
+.party-actions button:hover{background:#ffdb68;color:var(--ink);border-color:#ffdb68}
+.party-actions button:focus-visible{outline-color:#ffdb68}
+#party-confetti i{position:absolute;top:-5vh;left:var(--cx);height:clamp(8px,1.75vmin,20px);width:clamp(4px,.78vmin,10px);opacity:.86}
+#party-confetti i:nth-child(3n){border-radius:100%;height:clamp(4px,.8vmin,10px)}
+#party-confetti i:nth-child(5n){width:2.1vmin;height:.44vmin}
+.playing-party .party-slot{animation:party-entry .88s cubic-bezier(.17,.75,.35,1) var(--delay) backwards}
+.playing-party .party-card{animation:party-dance 1.45s ease-in-out var(--beat) infinite}
+.playing-party #party-message span{animation:party-pop .58s cubic-bezier(.16,.82,.36,1.35) both}
+.playing-party #party-message span:nth-child(2){animation-delay:55ms}
+.playing-party #party-message span:nth-child(3){animation-delay:110ms}
+.playing-party #party-message span:nth-child(4){animation-delay:165ms}
+.playing-party #party-message span:nth-child(5){animation-delay:220ms}
+.playing-party #party-confetti i{animation:party-fall var(--life) linear var(--fall) infinite}
+@keyframes party-entry{
+ 0%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--twist)) scale(.35);opacity:0}
+ 48%{opacity:1;transform:translate(-50%,-62%) rotate(6deg) scale(1.09)}
+ 70%{transform:translate(-50%,-46%) rotate(-3deg) scale(.98)}
+ 86%{transform:translate(-50%,-54%) rotate(1deg)}
+ 100%{transform:translate(-50%,-50%)}
+}
+@keyframes party-dance{
+ 0%,48%,100%{transform:rotate(var(--tilt))}
+ 12%{transform:translateY(3%) rotate(calc(var(--tilt) - 2deg)) scale(1.03,.96)}
+ 28%{transform:translateY(-8%) rotate(calc(var(--tilt) + 5deg)) scale(.99,1.025)}
+ 41%{transform:translateY(2%) rotate(calc(var(--tilt) - 2deg))}
+ 78%{transform:translateY(-2%) rotate(calc(var(--tilt) - 4deg))}
+}
+@keyframes party-pop{0%{transform:translateY(.45em) scale(.45) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes party-fall{0%{transform:translate3d(0,-6vh,0) rotate(0)}100%{transform:translate3d(var(--sway),114vh,0) rotate(665deg) rotateX(550deg)}}
+@media(max-aspect-ratio:4/5){
+ .party-stage{--pc:min(16.8vw,9.6vh);--pc:min(16.8vw,9.6dvh)}
+ #party-message{font-size:12.8vw}
+ .party-year{font-size:8vw}
+ .party-center{gap:2.1vmin}
+ .party-center p{font-size:3.15vw;letter-spacing:.02em}
+ .party-actions{gap:8px}.party-actions button{font-size:14px;padding:.35em 1em}
+}
+@media(max-height:520px){
+ .party-center{gap:.7vmin}
+ .party-actions button{font-size:13px;min-height:34px;padding:.3em 1em}
+ .party-center p{margin:.2em 0;font-size:12px}
+ .party-year{font-size:6vh}#party-message{font-size:min(12vw,16vh)}
+}
+@media(prefers-reduced-motion:reduce){#party .party-stage *{animation:none!important}#party-confetti{display:none}}
+
 </style>
 </head>
 <body>
@@ -344,7 +418,7 @@ body.clock-focus{overflow:hidden}
  <div class="clock-brand"><span class="art book" aria-hidden="true"></span>野乌咖啡馆 <b>×</b> 灵感买家俱乐部</div>
  <div class="clock-time"><span>北京时间</span><time id="clock-now">--:--:--</time></div>
  <div class="clock-goal">
-   <span id="clock-label">距离 2027 年</span>
+   <span id="clock-label">距离 2027 年</span><button id="clock-replay" type="button" aria-haspopup="dialog">再庆祝一次</button>
    <div class="clock-digits" role="timer" aria-live="off"><span id="clock-days"></span><span id="clock-left">--:--:--</span></div>
  </div>
  <div class="clock-tools">
@@ -650,6 +724,92 @@ document.querySelectorAll('dialog').forEach(d=>{
   <div class="clock-save"><button type="button" id="clock-reset">恢复跨年倒计时</button><button class="primary" type="submit">开始倒计时</button></div>
  </form>
 </dialog>
+<dialog id="party" aria-labelledby="party-message">
+ <div class="party-stage">
+  <div id="party-cast" aria-hidden="true"></div>
+  <div id="party-confetti" aria-hidden="true"></div>
+  <div class="party-center">
+   <div class="party-year" aria-hidden="true"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+   <h2 id="party-message" aria-label="新年快乐！"><span>新</span><span>年</span><span>快</span><span>乐</span><span>！</span></h2>
+   <p>野乌咖啡馆 <b>×</b> 灵感买家俱乐部</p>
+   <div class="party-actions">
+    <button type="button" id="party-replay">再来一次</button>
+    <button type="button" id="party-close" autofocus>返回</button>
+   </div>
+  </div>
+ </div>
+</dialog>
+<script id="party-script">
+(() => {
+ const stage=document.getElementById('party'), cast=document.getElementById('party-cast'), confetti=document.getElementById('party-confetti');
+ const byId=id=>document.getElementById(id);
+ const watch=window.matchMedia('(max-aspect-ratio: 4/5)');
+ let waiting=false;
+ function layout(){
+   const slots=[];
+   const row=(n,y,span=98)=>{for(let i=0;i<n;i++)slots.push([50+((i+.5)/n-.5)*span,y+Math.cos(i*Math.PI)*.8])};
+   const sides=ys=>ys.forEach((y,i)=>{let x=(watch.matches?10:6.6)+(i%2?1.5:0);slots.push([x,y],[100-x,y])});
+   if(watch.matches){
+     row(5,8,96);row(5,23,92);sides([41,59]);row(5,77,92);row(cast.children.length-15-4,92,84);
+   }else{
+     row(9,13.2);sides([32,50,68]);row(cast.children.length-15,86.8,96);
+   }
+   Array.from(cast.children).forEach((el,i)=>{
+     const [x,y]=slots[i];
+     el.style.setProperty('--px',x+'%');el.style.setProperty('--py',y+'%');
+     el.style.setProperty('--dx',(x-50)*.83+'vw');
+     el.style.setProperty('--dy',(y-50)*.96+'vh');
+   });
+ }
+ function fill(){
+   if(cast.children.length)return;
+   cards.forEach((card,i)=>{
+     const item=document.createElement('div'), paper=document.createElement('div');
+     item.className='party-slot';paper.className='party-card';
+     const index=document.createElement('span'), title=document.createElement('strong');
+     index.textContent=String(i+1).padStart(2,'0');
+     title.textContent=card.title;
+     paper.append(index,title);item.append(paper);
+     item.style.setProperty('--paper-color',card.color);
+     item.style.setProperty('--tilt',((i*13+4)%19-9)+'deg');
+     item.style.setProperty('--beat',((i*7)%23)*.044+'s');
+     item.style.setProperty('--delay',((i*11)%23)*18+'ms');
+     item.style.setProperty('--twist',(i%2?1:-1)*42+'deg');
+     cast.append(item);
+   });
+   for(let i=0;i<96;i++){
+     const piece=document.createElement('i');
+     piece.style.setProperty('--cx',((i*61.8)%100)+'%');
+     piece.style.setProperty('--sway',(Math.sin(i*7)*9)+'vw');
+     piece.style.setProperty('--life',(3.4+(i%11)*.28)+'s');
+     piece.style.setProperty('--fall',(-((i*37)%71)/12)+'s');
+     piece.style.backgroundColor=cards[i%cards.length].color;
+     confetti.append(piece);
+   }
+ }
+ function celebrate(){
+   if(document.hidden){waiting=true;return}
+   waiting=false;
+   fill();layout();
+   if(!stage.open)stage.showModal();
+   stage.classList.remove('playing-party');
+   void stage.offsetWidth;
+   stage.classList.add('playing-party');
+ }
+ window.celebrateCards=celebrate;
+ watch.addEventListener?.('change',()=>{if(stage.open)layout()});
+ byId('party-replay').onclick=celebrate;
+ byId('party-close').onclick=()=>stage.close();
+ byId('clock-replay').onclick=celebrate;
+ stage.addEventListener('close',()=>{
+   stage.classList.remove('playing-party');
+   if(location.hash==='#celebrate')history.replaceState(history.state,'',location.pathname+location.search);
+ });
+ document.addEventListener('visibilitychange',()=>{if(waiting&&!document.hidden)celebrate()});
+ window.addEventListener('hashchange',()=>{if(location.hash==='#celebrate')celebrate()});
+ if(location.hash==='#celebrate')celebrate();
+})();
+</script>
 <script id="clock-script">
 (() => {
  'use strict';
@@ -676,18 +836,20 @@ document.querySelectorAll('dialog').forEach(d=>{
    setText('now',today.slice(11,19));
    const info=goal.slice(0,10).replace(/-/g,'.')+' '+goal.slice(11,19);
    let label=end===midnight?'距离 2027 年':(goal.slice(0,10)===today.slice(0,10)?'目标 '+goal.slice(11,19):info);
-   if(done)label=end===midnight?'2027':'倒计时结束';
+   if(done)label='2027';
    if(final)label='一起倒数';
    setText('label',label);
    setText('days',days?days+' 天':'');
-   setText('left',done?(end===midnight?'新年快乐！':'时间到！'):final?String(total):[h,m,s].map(pad).join(':'));
+   setText('left',done?'新年快乐！':final?String(total):[h,m,s].map(pad).join(':'));
    bar.classList.toggle('last-ten',final);
    bar.classList.toggle('finished',done);
    bar.classList.toggle('distant',days>0);
    if(total!==previous){
      if((final||done&&previous===1)&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
        get('left').animate?.([{transform:'scale(.86)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:230});
+     const partyNow=done&&(previous>0||(previous<0&&(big||remain>=-15000)));
      previous=total;
+     if(partyNow)window.celebrateCards?.(end);
    }
    const next=Math.min(1000-now%1000,remain>0?(remain%1000||1000):1000);
    timer=setTimeout(tick,Math.max(1,next));
